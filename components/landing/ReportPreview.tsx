@@ -11,14 +11,14 @@ export function ReportPreview({ caption }: { caption: string }) {
         </div>
 
         <div className="space-y-4 p-5">
-          {/* 01 경쟁집 비교 */}
+          {/* 01 경쟁업체 비교 */}
           <div>
-            <p className="text-[11px] font-bold tracking-[0.12em] text-accent">01 경쟁집 비교</p>
+            <p className="text-[11px] font-bold tracking-[0.12em] text-accent">01 경쟁업체 비교</p>
             <div className="mt-2.5 space-y-2" aria-hidden="true">
               {[
                 { label: "우리 매장", w: "w-[42%]", me: true },
-                { label: "경쟁집 A", w: "w-[78%]" },
-                { label: "경쟁집 B", w: "w-[64%]" },
+                { label: "경쟁업체 A", w: "w-[78%]" },
+                { label: "경쟁업체 B", w: "w-[64%]" },
               ].map((r) => (
                 <div key={r.label} className="flex items-center gap-3">
                   <span className={`w-16 flex-none text-[11px] ${r.me ? "font-bold text-ink" : "text-ink-faint"}`}>
