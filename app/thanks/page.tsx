@@ -3,6 +3,7 @@ import { LandingFooter } from "@/components/landing/LandingSections";
 import { KakaoFloat } from "@/components/landing/KakaoFloat";
 import {
   ThanksAuthority,
+  ThanksCalc,
   ThanksGift,
   ThanksHeader,
   ThanksHero,
@@ -28,6 +29,7 @@ export default function ThanksPage() {
         <ThanksValue />
         <ThanksAuthority />
         <ThanksOffer />
+        <ThanksCalc />
       </main>
       <LandingFooter />
       <KakaoFloat />

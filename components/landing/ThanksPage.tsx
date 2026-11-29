@@ -14,6 +14,7 @@ import {
 import { Rich } from "./Rich";
 import { OfferDeadline } from "./OfferDeadline";
 import { ThanksTitle } from "./ThanksTitle";
+import { BreakEvenCalc } from "./BreakEvenCalc";
 
 const wrap = "relative mx-auto max-w-[880px] px-5 md:px-8";
 const h2 = "text-[24px] font-extrabold leading-[1.35] tracking-tight text-ink sm:text-[30px]";
@@ -204,6 +205,17 @@ export function ThanksOffer() {
             <Rich text={thanksExclusive.freedom} />
           </p>
         </div>
+      </div>
+    </section>
+  );
+}
+
+// 땡큐 페이지 맨 마지막: 본전 계산기 (대표 요청 2026-11-29)
+export function ThanksCalc() {
+  return (
+    <section className="bg-bg pb-14 md:pb-20">
+      <div className={wrap}>
+        <BreakEvenCalc />
       </div>
     </section>
   );
