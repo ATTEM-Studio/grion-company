@@ -7,18 +7,13 @@ import { applicantKey } from "@/content/thanks";
 import { cn } from "@/lib/utils";
 import { Rich } from "./Rich";
 
-type Field = "name" | "company" | "placeUrl" | "contact";
-const fieldOrder: Field[] = ["name", "company", "contact", "placeUrl"];
-const optionalFields: Field[] = ["placeUrl"];
+type Field = "name" | "company" | "contact";
+const fieldOrder: Field[] = ["name", "company", "contact"];
 const COMPETITOR_SLOTS = 3;
 
 function validate(key: Field, raw: string): string | undefined {
   const v = raw.trim();
-  if (!v && optionalFields.includes(key)) return undefined;
   if (!v) return "필수 입력 항목입니다.";
-  if (key === "placeUrl" && !/naver\./i.test(v)) {
-    return "네이버 지도에서 복사한 링크(naver.me 또는 map.naver.com)를 붙여 주세요.";
-  }
   if (key === "contact" && !/^01[016789]\d{7,8}$/.test(v.replace(/\D/g, ""))) {
     return "휴대폰 번호를 정확히 적어 주세요. (예: 010-1234-5678)";
   }
@@ -38,7 +33,7 @@ function sourceLabel(): string {
 
 export function ApplyForm() {
   const router = useRouter();
-  const [values, setValues] = useState<Record<Field, string>>({ name: "", company: "", placeUrl: "", contact: "" });
+  const [values, setValues] = useState<Record<Field, string>>({ name: "", company: "", contact: "" });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [competitors, setCompetitors] = useState<string[]>(Array(COMPETITOR_SLOTS).fill(""));
   const [concerns, setConcerns] = useState<string[]>([]);
@@ -76,7 +71,6 @@ export function ApplyForm() {
         body: JSON.stringify({
           name: values.name.trim(),
           company: values.company.trim(),
-          placeUrl: values.placeUrl.trim(),
           contact: values.contact.trim(),
           competitors: competitors.map((c) => c.trim()).filter(Boolean).join(" / "),
           concern,
@@ -103,22 +97,16 @@ export function ApplyForm() {
   const renderField = (key: Field) => {
                 const field = f.fields[key];
                 const err = errors[key];
-                const help = "help" in field ? field.help : undefined;
                 return (
                   <div key={key}>
                     <label htmlFor={`apply-${key}`} className="text-sm font-semibold text-ink">
                       {field.label}{" "}
-                      {optionalFields.includes(key) ? (
-                        <span className="font-normal text-ink-faint">(선택)</span>
-                      ) : (
-                        <span className="text-accent">*</span>
-                      )}
+                      <span className="text-red-500">*</span>
                     </label>
                     <input
                       id={`apply-${key}`}
-                      type={key === "placeUrl" ? "url" : "text"}
-                      inputMode={key === "placeUrl" ? "url" : undefined}
-                      autoComplete={key === "name" ? "name" : key === "placeUrl" ? "url" : undefined}
+                      type="text"
+                      autoComplete={key === "name" ? "name" : undefined}
                       value={values[key]}
                       onChange={(e) => {
                         setValues((p) => ({ ...p, [key]: e.target.value }));
@@ -126,17 +114,12 @@ export function ApplyForm() {
                       }}
                       placeholder={field.placeholder}
                       aria-invalid={Boolean(err)}
-                      aria-describedby={[help ? `apply-${key}-help` : "", err ? `apply-${key}-err` : ""].filter(Boolean).join(" ") || undefined}
+                      aria-describedby={err ? `apply-${key}-err` : undefined}
                       className={cn(
                         "focus-ring mt-2 w-full rounded-lg border bg-bg px-4 py-3.5 text-[16px] text-ink placeholder:text-ink-faint",
                         err ? "border-red-400" : "border-line"
                       )}
                     />
-                    {help && (
-                      <p id={`apply-${key}-help`} className="mt-1.5 text-[12px] leading-relaxed text-ink-faint">
-                        <Rich text={help} />
-                      </p>
-                    )}
                     {err && (
                       <p id={`apply-${key}-err`} className="mt-1.5 text-xs text-red-500">
                         {err}
@@ -185,7 +168,15 @@ export function ApplyForm() {
                 />
               </div>
 
-              {(["name", "company", "contact"] as Field[]).map(renderField)}
+              <div className="space-y-5 rounded-xl border-2 border-red-500 bg-red-50/40 p-4 sm:p-5">
+                <div>
+                  <p className="text-[15px] font-extrabold text-red-600">{f.requiredTitle}</p>
+                  <p className="mt-1 text-[12px] leading-relaxed text-ink-soft">{f.requiredNote}</p>
+                </div>
+                {fieldOrder.map(renderField)}
+              </div>
+
+              <p className="pt-1 text-[14px] font-extrabold text-ink">{f.optionalTitle}</p>
 
               <fieldset>
                 <legend className="text-sm font-semibold text-ink">{f.concernLabel}</legend>
@@ -235,8 +226,6 @@ export function ApplyForm() {
                   ))}
                 </div>
               </fieldset>
-
-              {renderField("placeUrl")}
 
               <div>
                 <label className="flex items-start gap-3 text-sm">

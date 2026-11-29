@@ -59,7 +59,7 @@ export const reportSection = {
 export const steps = {
   title: "신청부터 리포트까지",
   items: [
-    { no: "1", title: "신청", body: "매장명과 연락처를 남겨 주세요. 플레이스 링크는 있으면 함께 적어 주세요." },
+    { no: "1", title: "신청", body: "성함·매장명·연락처만 남겨 주세요. 플레이스는 저희가 직접 찾아봅니다." },
     { no: "2", title: "리포트 받기", body: "**영업일 기준 3일 안에** 카톡으로 보내드립니다." },
     { no: "3", title: "상담은 선택", body: "**리포트만 받고 끝내셔도 됩니다.**\n상담은 원하시는 분만 진행합니다." },
   ],
@@ -99,14 +99,12 @@ export const applyForm = {
   priceFrom: "39,000원",
   priceTo: "0원",
   scarcity: "30팀 신청이 차면 마감합니다 · 매장당 1회",
+  requiredTitle: "꼭 적어 주세요 (3가지)",
+  requiredNote: "이 세 가지만 있으면 신청됩니다. 네이버 플레이스는 저희가 직접 검색해서 찾습니다.",
+  optionalTitle: "적어 주시면 진단이 더 정확해져요 (선택)",
   fields: {
     name: { label: "성함", placeholder: "홍길동" },
     company: { label: "매장명", placeholder: "예: 그리온 식당 강남점" },
-    placeUrl: {
-      label: "네이버 플레이스 링크",
-      placeholder: "https://naver.me/...",
-      help: "없으셔도 신청할 수 있습니다. 있으면 우리 매장을 더 정확히 확인할 수 있습니다.\n네이버 지도에서 ‘공유’ → ‘링크 복사’ 후 붙여넣어 주세요.",
-    },
     contact: {
       label: "리포트 받을 휴대폰 번호",
       placeholder: "카톡 되는 휴대폰 번호 (예: 010-1234-5678)",
@@ -129,7 +127,7 @@ export const applyForm = {
   concernMemoPlaceholder: "한 줄로 더 적어 주셔도 좋습니다 (선택)",
   privacyLabel: "개인정보 수집·이용에 동의합니다. (필수)",
   privacyDetail:
-    "수집 항목: 성함, 매장명, 연락처, 플레이스 링크(선택), 경쟁 매장(선택), 고민 내용\n목적: 진단 리포트 발송과 상담 안내\n보관: 신청일로부터 3개월간 보관 후 파기 (그 전에도 요청하시면 바로 파기)",
+    "수집 항목: 성함, 매장명, 연락처, 경쟁 매장(선택), 고민 내용\n목적: 진단 리포트 발송과 상담 안내\n보관: 신청일로부터 3개월간 보관 후 파기 (그 전에도 요청하시면 바로 파기)",
   submit: "무료 진단 신청하기",
   submitting: "신청하는 중…",
   reassurance: "**리포트만 받고 끝내셔도 됩니다.**\n상담은 원하시는 분만 진행합니다.",
