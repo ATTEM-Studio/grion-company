@@ -165,8 +165,9 @@ export const breakEven = {
 // 매장명과 손님 얼굴은 가렸습니다. 매장명 공개는 해당 클라이언트 동의 후에만.
 export const clientChats = {
   title: "실제 클라이언트에게 받은 메시지",
-  note: "마케팅관리 고객과 나눈 카카오톡입니다.\n매장명과 손님 얼굴은 가렸습니다.\n결과는 매장마다 다르며, 같은 결과를 보장하지 않습니다.",
+  note: "마케팅관리 고객과 나눈 카카오톡입니다.\n매장명과 손님 이름·얼굴은 가렸습니다.\n결과는 매장마다 다르며, 같은 결과를 보장하지 않습니다.",
   items: [
+    { src: "/clients/13-recent-review.webp", w: 364, h: 412, label: "최근 후기" },
     { src: "/clients/01-sales-dec.webp", w: 810, h: 900, label: "매출 공유" },
     { src: "/clients/02-sales-jul.webp", w: 972, h: 900, label: "월 매출 공유" },
     { src: "/clients/03-openrun.webp", w: 917, h: 900, label: "오픈런 만석" },
