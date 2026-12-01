@@ -344,9 +344,7 @@ textarea,
 .chat-marquee-track {
   animation: chat-marquee 55s linear infinite;
 }
-.chat-marquee:hover .chat-marquee-track,
-.chat-marquee:focus-within .chat-marquee-track,
-.chat-marquee:active .chat-marquee-track {
+.chat-marquee:focus-within .chat-marquee-track {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {

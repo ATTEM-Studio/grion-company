@@ -6,7 +6,7 @@ import { clientChats } from "@/content/landing";
 import { Rich } from "./Rich";
 
 // 실제 클라이언트 카톡을 옆으로 계속 흘려 보여줍니다.
-// 마우스를 올리거나 손가락으로 누르면 멈추고, 누르면 크게 볼 수 있습니다.
+// 마우스를 올려도 멈추지 않고 계속 흐릅니다(대표 요청). 누르면 크게 볼 수 있습니다.
 // '동작 줄이기' 설정 사용자는 자동으로 흐르지 않고 손으로 넘겨 봅니다.
 export function ClientChatMarquee() {
   const [open, setOpen] = useState<number | null>(null);
