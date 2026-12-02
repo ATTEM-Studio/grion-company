@@ -379,7 +379,7 @@ export const footer = {
   tagline: "광고를 파는 회사가 아니라 성장의 순서를 설계하는 회사.",
   navTitle: "메뉴",
   contactTitle: "문의",
-  email: "hello@grioncompany.com",
+  email: "branding.choi@gmail.com",
   copyright: `© ${new Date().getFullYear()} GRION COMPANY. All rights reserved.`,
   legal: ["개인정보처리방침", "이용약관"],
 };
