@@ -56,6 +56,15 @@ export async function updateApplication(formData: FormData) {
   revalidatePath(ADMIN_PATH);
 }
 
+// 신청자 1건 삭제. 되돌릴 수 없습니다. (확인 단계는 화면의 DeleteButton에서 거칩니다)
+export async function deleteApplication(formData: FormData) {
+  if (!(await isAdmin())) redirect(ADMIN_PATH);
+  const id = String(formData.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/.test(id)) return;
+  await rpc("admin_delete_application", { p_secret: process.env.ADMIN_DB_SECRET, p_id: id });
+  revalidatePath(ADMIN_PATH);
+}
+
 // 메타 픽셀 ID(숫자만) 저장. 저장한 뒤 다시 읽은 값이 화면에 보입니다. 비우면 픽셀을 끕니다.
 export async function savePixel(_prev: { saved?: string; error?: string } | undefined, formData: FormData) {
   if (!(await isAdmin())) redirect(ADMIN_PATH);

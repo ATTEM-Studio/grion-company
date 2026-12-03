@@ -7,6 +7,7 @@ import { kstMonth, loadVisitStats, readPixelId } from "@/lib/visits";
 import { LoginForm } from "./LoginForm";
 import { VisitStats } from "./VisitStats";
 import { logout, updateApplication } from "./actions";
+import { DeleteButton } from "./DeleteButton";
 
 // 링크로 연결하지 않는 관리자 화면입니다. 검색에 잡히지 않게 막습니다.
 export const metadata: Metadata = {
@@ -150,6 +151,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
               <input name="memo" defaultValue={r.memo ?? ""} maxLength={2000} placeholder="메모 (상담 내용 등)" className="min-w-0 flex-1 rounded-lg border border-line px-3 py-2 text-sm" />
               <button className="rounded-lg bg-navy px-3 py-2 text-sm font-bold text-white">저장</button>
             </form>
+            <div className="mt-2 flex justify-end">
+              <DeleteButton id={r.id} label={r.company} />
+            </div>
           </li>
         ))}
       </ul>

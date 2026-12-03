@@ -1,5 +1,5 @@
 -- GRION COMPANY 랜딩(우리 업장 정밀진단) Supabase 구조 정의
--- 2026-11-26 기준 운영 프로젝트(mukzpevdviwsueclbxso)에서 뽑아 정리한 파일입니다.
+-- 2026-11-26 기준 운영(신청 삭제 함수는 2026-12-03 추가) 프로젝트(mukzpevdviwsueclbxso)에서 뽑아 정리한 파일입니다.
 -- 새 프로젝트에 복원할 때: SQL Editor에 통째로 실행 → 맨 아래 "처음 설정" 두 줄을 채워 실행.
 -- 비밀값(ADMIN_DB_SECRET)과 신청자 데이터는 이 파일에 들어 있지 않습니다.
 
@@ -98,10 +98,21 @@ begin
   update public.landing_applications set status = p_status, memo = left(nullif(p_memo,''), 2000) where id = p_id;
 end $$;
 
+create or replace function public.admin_delete_application(p_secret text, p_id uuid)
+returns boolean language plpgsql security definer set search_path to '' as $$
+declare n integer;
+begin
+  if not public.landing_admin_check(p_secret) then raise exception 'unauthorized'; end if;
+  delete from public.landing_applications where id = p_id;
+  get diagnostics n = row_count;
+  return n > 0;
+end $$;
+
 -- ───────── 실행 권한 (anon·authenticated가 함수만 실행 가능) ─────────
 grant execute on function public.submit_application(jsonb)                          to anon, authenticated;
 grant execute on function public.admin_list_applications(text)                      to anon, authenticated;
 grant execute on function public.admin_update_application(text, uuid, text, text)   to anon, authenticated;
+grant execute on function public.admin_delete_application(text, uuid)          to anon, authenticated;
 grant execute on function public.landing_login_locked()                             to anon, authenticated;
 grant execute on function public.landing_login_record(boolean)                      to anon, authenticated;
 -- landing_admin_check 는 다른 함수 안에서만 쓰며, 외부에서 직접 부르게 하지 않습니다.
